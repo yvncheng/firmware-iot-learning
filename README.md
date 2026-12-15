@@ -16,9 +16,17 @@ Cheng 是 Java 軟體工程師，目標是學 IoT 韌體，先應用在生活上
 ## 循環 1：先讓板子動起來（第 1 章）
 
 學：Python 開發環境、S2 mini 連接設定、數位輸出、硬體與數位世界的基本概念。
-做：LAB01 閃爍內建 LED、LAB02 閃爍彩色 LED。
-驗收：LED 會閃、RGB 顏色能自己改、知道腳位和迴圈怎麼對應到硬體。
-Java 對照：Python 的迴圈和函式寫法比 Java 簡短，重點是熟悉沒有型別宣告、直接操作腳位的感覺。
+做：LAB01 閃爍內建 LED、LAB01b 非阻塞閃爍變體（`cycle-01/lab01b-nonblocking.py`，用 `ticks_ms()` 取代 `time.sleep()`，`state` 變數是智慧開關狀態機的雛形）、LAB02 閃爍彩色 LED。
+驗收：LED 會閃、RGB 顏色能自己改、知道腳位和迴圈怎麼對應到硬體、能說出阻塞與非阻塞寫法的差別。
+Java 對照：Python 的迴圈和函式寫法比 Java 簡短，重點是熟悉沒有型別宣告、直接操作腳位的感覺；`time.sleep()` 像 `Thread.sleep()` 會卡住整個迴圈。
+
+## 純程式碼學習（不用實體設備）
+
+還沒接上實體板子時，可以先在電腦上學程式邏輯：
+
+- 模擬器：`cycle-01/code-only-simulator.py`，注入假的 `machine` 模組，在電腦上跑 LAB01／LAB01b／LAB02，印出 GPIO 與 PWM 狀態變化。用法見 `cycle-01/code-only-study-guide.md`。
+- 學習指南：`cycle-01/code-only-study-guide.md`，含閱讀順序、Java 對照、自我檢查題與小練習。
+- 限制：模擬只能驗證邏輯與狀態變化，不能驗證接線、電壓與真實時序；接上實體設備後仍需實際驗證。
 
 ## 循環 2：書桌場景 — 感測 + 網頁遙控（第 2 章）
 
@@ -52,14 +60,14 @@ Java 對照：Python 的迴圈和函式寫法比 Java 簡短，重點是熟悉�
 
 教具是 Python，只能練 IoT 概念，練不到韌體工程師要的 C 深度。這一循環是為了補那一塊。
 學：C 語言指標、記憶體管理、位元運算、struct、ESP-IDF / Arduino C 結構、FreeRTOS 基本概念。
-做：把循環 2 的 Python 智慧開關，用 Arduino C 重寫，已經有的 `smart-switch-led.ino` 就是這一版。對照 Python 版和 C 版，寫下差別。
+做：把循環 2 的 Python 智慧開關，用 Arduino C 重寫（到這一循環時再建立 C 版檔案，例如 `smart-switch-led.ino`）。對照 Python 版和 C 版，寫下差別。
 驗收：C 版能用按鈕 + 網頁控制 LED、防抖 50ms、開機預設 OFF、狀態同步。
 之後再走：低壓繼電器 → 市電燈具。市電務必用光耦隔離繼電器模組、做好絕緣，不熟悉市電接線請找專業人員協助，不可帶電操作。
 
 ## 怎麼記錄
 
 - 每個循環完成後，在 GitHub repo 開一個資料夾或 commit，例如 `cycle-02-web-remote/`，放程式和簡單 README。
-- 記錄三件事就好：做了什麼、哪裡卡住、改了什麼。
+- 記錄三件事就好：做了什麼、哪裡卡住、改了什麼。純程式碼學習階段先記錄邏輯理解與練習結果，接上實體設備後再補實際驗證結果。
 - 卡住超過一個晚上就先記下來，問我或查文件，不要一直硬磨同一點。
 
 ## 注意
